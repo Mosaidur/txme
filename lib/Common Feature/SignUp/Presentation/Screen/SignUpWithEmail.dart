@@ -1,6 +1,8 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
+import 'SignUp_Email_OTP_verify.dart';
+
 class SignUpWithEmailPage extends StatefulWidget {
   const SignUpWithEmailPage({super.key});
 
@@ -151,8 +153,13 @@ class _SignUpWithEmailPageState extends State<SignUpWithEmailPage> {
               width: double.infinity,
               child: ElevatedButton(
                 onPressed: () {
-                  // TODO: Handle verify email
 
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const SignUPEmailVerifyOtpPage(),
+                    ),
+                  );
 
 
 
@@ -165,7 +172,7 @@ class _SignUpWithEmailPageState extends State<SignUpWithEmailPage> {
                   ),
                 ),
                 child: const Text(
-                  'Verify with Email',
+                  'Verify Email',
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 16,
