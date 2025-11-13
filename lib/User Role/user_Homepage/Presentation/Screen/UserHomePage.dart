@@ -1,99 +1,69 @@
 import 'package:flutter/material.dart';
 
-class UserHomePage extends StatelessWidget {
+import 'HomeScreenWidgets.dart';
+
+class UserHomePage extends StatefulWidget {
   const UserHomePage({super.key});
+
+  @override
+  State<UserHomePage> createState() => _UserHomePageState();
+}
+
+class _UserHomePageState extends State<UserHomePage> {
+  int _selectedIndex = 0;
+
+  final List<Widget> _pages = [
+    HomeDashboardPage(),
+    Center(child: Text('Bookings Page', style: TextStyle(fontSize: 22))),
+    Center(child: Text('Message Page', style: TextStyle(fontSize: 22))),
+    Center(child: Text('Profile Page', style: TextStyle(fontSize: 22))),
+  ];
+
+  void _onItemTapped(int index) {
+    setState(() {
+      _selectedIndex = index;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text("Txme Services"),
-        backgroundColor: const Color(0xFFFF5A36),
-        centerTitle: true,
-      ),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
+      backgroundColor: Colors.white,
+      body: _pages[_selectedIndex],
+      bottomNavigationBar: Padding(
+        padding: const EdgeInsets.only(bottom: 15,top: 15),
+        child: BottomNavigationBar(
+          backgroundColor: Colors.white70,
+          currentIndex: _selectedIndex,
+          onTap: _onItemTapped,
+          // type: BottomNavigationBarType.fixed,
+          selectedItemColor: const Color(0xFFFF5A36),
+          unselectedItemColor: Colors.grey,
 
-            const SizedBox(height: 10),
-
-            // Greeting
-            const Text(
-              "Hello, User!",
-              style: TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.bold,
-              ),
+          showUnselectedLabels: true,
+          items: const [
+            BottomNavigationBarItem(
+              icon: Icon(Icons.home_outlined),
+              activeIcon: Icon(Icons.home),
+              label: 'Home',
             ),
-
-            const SizedBox(height: 20),
-
-            // Services Section
-            const Text(
-              "Available Services",
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-              ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.calendar_today_outlined),
+              activeIcon: Icon(Icons.calendar_today),
+              label: 'Bookings',
             ),
-
-            const SizedBox(height: 10),
-
-            // Sample Services List
-            Expanded(
-              child: ListView(
-                children: [
-                  serviceCard("House Cleaning", "Professional cleaning at your home"),
-                  serviceCard("Plumbing", "Fix leaks and pipes quickly"),
-                  serviceCard("Electrical Work", "Certified electricians"),
-                  serviceCard("Gardening", "Maintain your garden & plants"),
-                ],
-              ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.message_outlined),
+              activeIcon: Icon(Icons.message),
+              label: 'Message',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.person_outline),
+              activeIcon: Icon(Icons.person),
+              label: 'Profile',
             ),
           ],
         ),
-      ),
-
-      // Bottom Navigation
-      bottomNavigationBar: BottomNavigationBar(
-        selectedItemColor: const Color(0xFFFF5A36),
-        unselectedItemColor: Colors.grey,
-        items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home),
-            label: "Home",
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.list_alt),
-            label: "Orders",
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.person),
-            label: "Profile",
-          ),
-        ],
-      ),
-    );
-  }
-
-  // Service Card Widget
-  Widget serviceCard(String title, String subtitle) {
-    return Card(
-      margin: const EdgeInsets.symmetric(vertical: 8),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
-      elevation: 3,
-      child: ListTile(
-        leading: const Icon(Icons.build, color: Color(0xFFFF5A36)),
-        title: Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
-        subtitle: Text(subtitle),
-        trailing: const Icon(Icons.arrow_forward_ios, size: 16),
-        onTap: () {
-          // TODO: Navigate to service booking / details page
-        },
       ),
     );
   }
