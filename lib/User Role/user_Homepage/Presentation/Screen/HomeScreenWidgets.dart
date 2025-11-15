@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../Widgets/FilterPage.dart';
+
 class HomeDashboardPage extends StatelessWidget {
   final TextEditingController searchController = TextEditingController();
 
@@ -78,6 +80,14 @@ class HomeDashboardPage extends StatelessWidget {
                 suffixIcon: IconButton(
                   onPressed: () {
                     // Handle filter click
+
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) =>  ServiceFilterScreen(),
+                      ),
+                    );
+
                   },
                   icon: const Icon(Icons.tune),
                 ),
