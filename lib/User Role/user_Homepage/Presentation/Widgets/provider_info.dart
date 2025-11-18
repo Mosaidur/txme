@@ -9,221 +9,223 @@ class ProviderDetailsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      body: SingleChildScrollView(
-        // padding: EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            //===================== IMAGE + BACK BUTTON =====================
-            Stack(
-              children: [
-                ClipRRect(
-                  borderRadius: const BorderRadius.only(
-                    bottomLeft: Radius.circular(25),
-                    bottomRight: Radius.circular(25),
-                  ),
-                  child: Image.network(
-                    provider["image"],
-                    height: 220,
-                    width: double.infinity,
-                    fit: BoxFit.cover,
-                  ),
-                ),
-                Positioned(
-                  top: 16,
-                  left: 16,
-                  child: GestureDetector(
-                    onTap: () => Navigator.pop(context),
-                    child: Container(
-                      height: 38,
-                      width: 38,
-                      decoration: BoxDecoration(
-                        color: Colors.black.withOpacity(0.4),
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Icon(Icons.arrow_back_ios, color: Colors.white),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-
-            Padding(
-              padding: const EdgeInsets.all(20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+      body: SafeArea(
+        child: SingleChildScrollView(
+          // padding: EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              //===================== IMAGE + BACK BUTTON =====================
+              Stack(
                 children: [
-
-                  SizedBox(height: 16),
-
-                  //===================== NAME & SERVICE =====================
-                  Text(provider["name"],
-                      style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-                  SizedBox(height: 4),
-                  Text(provider["service"],
-                      style: TextStyle(fontSize: 14, color: Colors.black87)),
-
-                  SizedBox(height: 16),
-
-                  //===================== STATS CARD (RATING, ORDERS, EXPERIENCE) =====================
-                  Container(
-                    padding: EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(12),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.grey.withOpacity(0.20),
-                          blurRadius: 6,
-                          offset: Offset(0, 3),
-                        )
-                      ],
+                  ClipRRect(
+                    borderRadius: const BorderRadius.only(
+                      bottomLeft: Radius.circular(25),
+                      bottomRight: Radius.circular(25),
                     ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        _statItem(
-                          icon: "assets/images/rating_image.png",
-                          value: provider["rating"].toString(),
-                          label: "Rating",
-                        ),
-                        _statItem(
-                          icon: "assets/images/Order_image.png",
-                          value: "${provider["orders"]} Orders",
-                          label: "Completed",
-                        ),
-                        _statItem(
-                          icon: "assets/images/Experience_Image.png",
-                          value: "${provider["experience"]} Years",
-                          label: "Experience",
-                        ),
-                      ],
+                    child: Image.network(
+                      provider["image"],
+                      height: 220,
+                      width: double.infinity,
+                      fit: BoxFit.cover,
                     ),
                   ),
-
-                  SizedBox(height: 20),
-
-                  //===================== SKILLS =====================
-                  Text("Skills",
-                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-                  SizedBox(height: 10),
-
-                  Wrap(
-                    spacing: 10,
-                    runSpacing: 10,
-                    children: List.generate(provider["skills"].length, (i) {
-                      return Container(
-                        padding: EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                  Positioned(
+                    top: 16,
+                    left: 16,
+                    child: GestureDetector(
+                      onTap: () => Navigator.pop(context),
+                      child: Container(
+                        height: 38,
+                        width: 38,
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(10),
-                          color: Colors.grey.shade200,
+                          color: Colors.black.withOpacity(0.4),
+                          borderRadius: BorderRadius.circular(12),
                         ),
-                        child: Text(provider["skills"][i], style: TextStyle(fontSize: 12)),
-                      );
-                    }),
+                        child: Center(child: Icon(Icons.arrow_back_ios, color: Colors.white)),
+                      ),
+                    ),
                   ),
-
-                  SizedBox(height: 20),
-
-                  //===================== AVAILABLE & RATE =====================
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      // LEFT COLUMN
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text("Available",
-                              style: TextStyle(
-                                  fontSize: 18, fontWeight: FontWeight.bold)),
-                          SizedBox(height: 8),
-                          Row(
-                            children: [
-                              _timeBox(provider["available_from"]),
-                              SizedBox(width: 6),
-                              Text("To", style: TextStyle(fontSize: 12)),
-                              SizedBox(width: 6),
-                              _timeBox(provider["available_to"]),
-                            ],
+                ],
+              ),
+        
+              Padding(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+        
+                    SizedBox(height: 16),
+        
+                    //===================== NAME & SERVICE =====================
+                    Text(provider["name"],
+                        style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+                    SizedBox(height: 4),
+                    Text(provider["service"],
+                        style: TextStyle(fontSize: 14, color: Colors.black87)),
+        
+                    SizedBox(height: 16),
+        
+                    //===================== STATS CARD (RATING, ORDERS, EXPERIENCE) =====================
+                    Container(
+                      padding: EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(12),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.grey.withOpacity(0.20),
+                            blurRadius: 6,
+                            offset: Offset(0, 3),
                           )
                         ],
                       ),
-
-                      // RIGHT COLUMN
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text("Rate",
-                              style: TextStyle(
-                                  fontSize: 18, fontWeight: FontWeight.bold)),
-                          SizedBox(height: 8),
-                          Container(
-                            padding:
-                            EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(10),
-                              color: Colors.grey.shade200,
-                            ),
-                            child: Text(
-                              "€ ${provider["rate"]}/hour",
-                              style: TextStyle(fontSize: 14),
-                            ),
+                          _statItem(
+                            image: "assets/images/rating_image.png",
+                            value: provider["rating"].toString(),
+                            label: "Rating",
+                          ),
+                          _statItem(
+                            image: "assets/images/Order_image.png",
+                            value: "${provider["orders"]} Orders",
+                            label: "Completed",
+                          ),
+                          _statItem(
+                            image: "assets/images/Experience_Image.png",
+                            value: "${provider["experience"]} Years",
+                            label: "Experience",
                           ),
                         ],
                       ),
-                    ],
-                  ),
-
-                  SizedBox(height: 20),
-
-                  //===================== BIO =====================
-                  Text("Bio",
-                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-                  SizedBox(height: 6),
-                  Text(provider["bio"], style: TextStyle(fontSize: 13)),
-
-                  SizedBox(height: 20),
-
-                  //===================== REVIEWS HEADER =====================
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text("Reviews",
-                          style:
-                          TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-                      GestureDetector(
-                        onTap: () {},
-                        child: Text("Show all",
-                            style: TextStyle(
-                                fontSize: 16,
-                                color: Color(0xFFFF5A36),
-                                fontWeight: FontWeight.bold)),
-                      )
-                    ],
-                  ),
-
-                  SizedBox(height: 14),
-
-                  //===================== REVIEW LIST =====================
-                  Column(
-                    children: List.generate(provider["reviews"].length, (i) {
-                      final review = provider["reviews"][i];
-                      return _reviewCard(review);
-                    }),
-                  ),
-
-                  SizedBox(height: 24),
-
-                  //===================== BUTTONS =====================
-                  _fullButton("Request Booking", filled: true, onTap: () {}),
-                  SizedBox(height: 10),
-                  _fullButton("Message", filled: false, onTap: () {}),
-
-                  SizedBox(height: 40),
-                ],
+                    ),
+        
+                    SizedBox(height: 20),
+        
+                    //===================== SKILLS =====================
+                    Text("Skills",
+                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                    SizedBox(height: 10),
+        
+                    Wrap(
+                      spacing: 10,
+                      runSpacing: 10,
+                      children: List.generate(provider["skills"].length, (i) {
+                        return Container(
+                          padding: EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(10),
+                            color: Colors.grey.shade200,
+                          ),
+                          child: Text(provider["skills"][i], style: TextStyle(fontSize: 12)),
+                        );
+                      }),
+                    ),
+        
+                    SizedBox(height: 20),
+        
+                    //===================== AVAILABLE & RATE =====================
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        // LEFT COLUMN
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text("Available",
+                                style: TextStyle(
+                                    fontSize: 18, fontWeight: FontWeight.bold)),
+                            SizedBox(height: 8),
+                            Row(
+                              children: [
+                                _timeBox(provider["available_from"]),
+                                SizedBox(width: 6),
+                                Text("To", style: TextStyle(fontSize: 12)),
+                                SizedBox(width: 6),
+                                _timeBox(provider["available_to"]),
+                              ],
+                            )
+                          ],
+                        ),
+        
+                        // RIGHT COLUMN
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text("Rate",
+                                style: TextStyle(
+                                    fontSize: 18, fontWeight: FontWeight.bold)),
+                            SizedBox(height: 8),
+                            Container(
+                              padding:
+                              EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(10),
+                                color: Colors.grey.shade200,
+                              ),
+                              child: Text(
+                                "€ ${provider["rate"]}/hour",
+                                style: TextStyle(fontSize: 14),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+        
+                    SizedBox(height: 20),
+        
+                    //===================== BIO =====================
+                    Text("Bio",
+                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                    SizedBox(height: 6),
+                    Text(provider["bio"], style: TextStyle(fontSize: 13)),
+        
+                    SizedBox(height: 20),
+        
+                    //===================== REVIEWS HEADER =====================
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text("Reviews",
+                            style:
+                            TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                        GestureDetector(
+                          onTap: () {},
+                          child: Text("Show all",
+                              style: TextStyle(
+                                  fontSize: 16,
+                                  color: Color(0xFFFF5A36),
+                                  fontWeight: FontWeight.bold)),
+                        )
+                      ],
+                    ),
+        
+                    SizedBox(height: 14),
+        
+                    //===================== REVIEW LIST =====================
+                    Column(
+                      children: List.generate(provider["reviews"].length, (i) {
+                        final review = provider["reviews"][i];
+                        return _reviewCard(review);
+                      }),
+                    ),
+        
+                    SizedBox(height: 24),
+        
+                    //===================== BUTTONS =====================
+                    _fullButton("Request Booking", filled: true, onTap: () {}),
+                    SizedBox(height: 10),
+                    _fullButton("Message", filled: false, onTap: () {}),
+        
+                    SizedBox(height: 40),
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -232,7 +234,7 @@ class ProviderDetailsPage extends StatelessWidget {
   //===================== WIDGET HELPERS =====================
 
   Widget _statItem({
-    required String icon,
+    required String image,
     required String value,
     required String label,
   }) {
@@ -242,7 +244,7 @@ class ProviderDetailsPage extends StatelessWidget {
           width: 30,
           height: 30,
           child: Image.asset(
-            icon,
+            image,
             fit: BoxFit.contain,
           ),
         ),
