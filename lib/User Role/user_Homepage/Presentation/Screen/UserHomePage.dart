@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../Profile/Presentation/Screen/profilePage.dart';
 import 'HomeScreenWidgets.dart';
 
 class UserHomePage extends StatefulWidget {
@@ -16,7 +17,7 @@ class _UserHomePageState extends State<UserHomePage> {
     HomeDashboardPage(),
     Center(child: Text('Bookings Page', style: TextStyle(fontSize: 22))),
     Center(child: Text('Message Page', style: TextStyle(fontSize: 22))),
-    Center(child: Text('Profile Page', style: TextStyle(fontSize: 22))),
+    ProfilePage(),
   ];
 
   void _onItemTapped(int index) {

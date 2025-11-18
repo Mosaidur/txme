@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../Widgets/FilterPage.dart';
+import 'NotificationPage.dart';
+import 'favourite_provider.dart';
 
 class HomeDashboardPage extends StatelessWidget {
   final TextEditingController searchController = TextEditingController();
@@ -38,33 +40,44 @@ class HomeDashboardPage extends StatelessWidget {
                     ],
                   ),
                 ),
-                Stack(
-                  clipBehavior: Clip.none,
-                  children: [
-                    const Icon(Icons.notifications_none, size: 30),
-                    Positioned(
-                      right: -1,
-                      top: -1,
-                      child: Container(
-                        height: 16,
-                        width: 16,
-                        decoration: const BoxDecoration(
-                          color: Colors.red,
-                          shape: BoxShape.circle,
-                        ),
-                        child: const Center(
-                          child: Text(
-                            '3',
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 10,
-                              fontWeight: FontWeight.bold,
+                GestureDetector(
+                  onTap: (){
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) =>  NotificationPage(),
+                      ),
+                    );
+
+                  },
+                  child: Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      const Icon(Icons.notifications_none, size: 30),
+                      Positioned(
+                        right: -1,
+                        top: -1,
+                        child: Container(
+                          height: 16,
+                          width: 16,
+                          decoration: const BoxDecoration(
+                            color: Colors.red,
+                            shape: BoxShape.circle,
+                          ),
+                          child: const Center(
+                            child: Text(
+                              '3',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 10,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                           ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ],
             ),
@@ -135,58 +148,76 @@ class HomeDashboardPage extends StatelessWidget {
 
             /// ------------------ SERVICE CARDS ------------------
             SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Row(
-                children: List.generate(5, (index) {
-                  return Container(
-                    width: width / 3 - 20,
-                    margin: const EdgeInsets.only(right: 12),
-                    decoration: BoxDecoration(
-                      color: Colors.black26.withOpacity(0.1),
-                      borderRadius: BorderRadius.circular(8),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.05),
-                          blurRadius: 5,
-                        ),
-                      ],
+              child: Column(
+                children: [
+                  GridView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 3,      // 3 items per row
+                      mainAxisSpacing: 12,
+                      crossAxisSpacing: 12,
+                      childAspectRatio: 0.85, // adjust height ratio
                     ),
-                    child: Column(
-                      children: [
-                        const SizedBox(height: 10),
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(15),
-                          child: Image.network(
-                            'https://picsum.photos/200?random=$index',
-                            height: 60,
-                            width: 60,
-                            fit: BoxFit.cover,
-                          ),
+                    itemCount: 8,
+                    itemBuilder: (context, index) {
+                      return Container(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(8),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.05),
+                              blurRadius: 1,
+                            ),
+                          ],
                         ),
-                        const SizedBox(height: 8),
-                        Text(
-                          'Service ${index + 1}',
-                          style: const TextStyle(fontWeight: FontWeight.bold),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(15),
+                              child: Image.network(
+                                'https://picsum.photos/200?random=$index',
+                                height: 60,
+                                width: 60,
+                                fit: BoxFit.cover,
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              'Service ${index + 1}',
+                              style: const TextStyle(fontWeight: FontWeight.bold),
+                            ),
+                          ],
                         ),
-                        const SizedBox(height: 10),
-                      ],
-                    ),
-                  );
-                }),
+                      );
+                    },
+                  ),
+
+                  const SizedBox(height: 20),
+                ],
               ),
             ),
-            const SizedBox(height: 20),
 
             /// ------------------ FAVORITE PROVIDERS ------------------
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 const Text(
-                  "Favorite Providers",
+                  "Favourite Providers",
                   style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 ),
                 GestureDetector(
-                  onTap: () {},
+                  onTap: () {
+
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) =>  FavouriteProviderListPage(),
+                      ),
+                    );
+
+                  },
                   child: const Text(
                     "View all",
                     style: TextStyle(
