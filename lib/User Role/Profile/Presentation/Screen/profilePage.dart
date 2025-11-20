@@ -1,5 +1,11 @@
 import 'package:flutter/material.dart';
 
+import '../../../user_Homepage/Presentation/Screen/NotificationPage.dart';
+import '../widgets/CustomLogoutPopup.dart';
+import 'EditProfile.dart';
+import 'NotificationPage.dart';
+import 'VerificationPage.dart';
+
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
 
@@ -87,7 +93,12 @@ class ProfilePage extends StatelessWidget {
 
             GestureDetector(
               onTap: (){
-                print("=======================================================");
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const EditProfilePage(),
+                  ),
+                );
 
               },
               child: menuItem(
@@ -95,9 +106,20 @@ class ProfilePage extends StatelessWidget {
                 title: "Edit Profile",
               ),
             ),
-            menuItem(
-              icon: Icons.verified_user_outlined,
-              title: "Verification",
+            GestureDetector(
+              onTap: (){
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const VerificationPage (),
+                  ),
+                );
+
+              },
+              child: menuItem(
+                icon: Icons.verified_user_outlined,
+                title: "Verification",
+              ),
             ),
             menuItem(
               icon: Icons.fingerprint,
@@ -121,9 +143,20 @@ class ProfilePage extends StatelessWidget {
             ),
             const SizedBox(height: 12),
 
-            menuItem(
-              icon: Icons.notifications_none,
-              title: "Notification",
+            GestureDetector(
+              onTap: (){
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const NotificationSettings (),
+                  ),
+                );
+
+              },
+              child: menuItem(
+                icon: Icons.notifications_none,
+                title: "Notification",
+              ),
             ),
             menuItem(
               icon: Icons.history,
@@ -131,7 +164,7 @@ class ProfilePage extends StatelessWidget {
             ),
 
             faqItem(),
-            logoutItem(),
+            logoutItem(context),
 
             const SizedBox(height: 20),
 
@@ -238,7 +271,7 @@ class ProfilePage extends StatelessWidget {
             child: Text(
               "FAQ (THIS IS LINKED WITH TXME FAQ)",
               style: TextStyle(
-                color: Colors.red,
+                color: Color(0xFFFF5A36),
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -249,26 +282,37 @@ class ProfilePage extends StatelessWidget {
   }
 
   /// LOGOUT ITEM
-  Widget logoutItem() {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-      decoration: BoxDecoration(
-        color: const Color(0xffF5F9FB),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: const Row(
-        children: [
-          Icon(Icons.logout, color: Colors.red, size: 26),
-          SizedBox(width: 14),
-          Text(
-            "Logout",
-            style: TextStyle(
-              color: Colors.red,
-              fontWeight: FontWeight.bold,
+  Widget logoutItem(BuildContext context) {
+    return GestureDetector(
+      onTap: (){
+
+        showDialog(
+          context: context,
+          barrierDismissible: false,
+          builder: (context) => const CustomLogoutPopup(),
+        );
+
+      },
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+        decoration: BoxDecoration(
+          color: const Color(0xffF5F9FB),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: const Row(
+          children: [
+            Icon(Icons.logout, color: Color(0xFFFF5A36), size: 26),
+            SizedBox(width: 14),
+            Text(
+              "Logout",
+              style: TextStyle(
+                color: Color(0xFFFF5A36),
+                fontWeight: FontWeight.bold,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
