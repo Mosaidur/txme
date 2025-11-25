@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:txme/User%20Role/user_Homepage/Presentation/Screen/popularService.dart';
 
 import '../Widgets/FilterPage.dart';
+import 'AppoinmentScreen.dart';
 import 'NotificationPage.dart';
 import 'favourite_provider.dart';
 
@@ -133,6 +135,13 @@ class HomeDashboardPage extends StatelessWidget {
                 GestureDetector(
                   onTap: () {
                     // View all tap
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) =>  PopularService(),
+                      ),
+                    );
+
                   },
                   child: const Text(
                     "View all",
@@ -312,6 +321,7 @@ class HomeDashboardPage extends StatelessWidget {
                         child: ElevatedButton(
                           onPressed: () {
                             // Handle book now
+
                           },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: const Color(0xFFFF5A36),
@@ -372,7 +382,15 @@ class HomeDashboardPage extends StatelessWidget {
                   style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 ),
                 GestureDetector(
-                  onTap: () {},
+                  onTap: () {
+
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) =>  AppointmentsPage(),
+                      ),
+                    );
+                  },
                   child: const Text(
                     "View all",
                     style: TextStyle(
