@@ -13,6 +13,11 @@ class CustomLogoutPopup extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(20),
         width: 300,
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(15),
+          border: Border.all(color: Colors.grey.shade300, width: 1),
+        ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
