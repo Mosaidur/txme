@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../../Chat/Presentation/Screen/ChatList.dart';
 import '../../../Profile/Presentation/Screen/profilePage.dart';
+import 'AppoinmentScreen.dart';
 import 'HomeScreenWidgets.dart';
 
 class UserHomePage extends StatefulWidget {
@@ -15,8 +17,8 @@ class _UserHomePageState extends State<UserHomePage> {
 
   final List<Widget> _pages = [
     HomeDashboardPage(),
-    Center(child: Text('Bookings Page', style: TextStyle(fontSize: 22))),
-    Center(child: Text('Message Page', style: TextStyle(fontSize: 22))),
+    AppointmentsPage(),
+    ChatListPage(),
     ProfilePage(),
   ];
 
