@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:txme/User%20Role/Profile/Presentation/Screen/pastInvoice.dart';
+import 'package:txme/User%20Role/Wallet/Presentation/Screen/walletPage.dart';
 
+import '../../../../Service Provider Role/provider_homepage/Presentation/Screen/ServiceProviderHomePage.dart';
+import '../../../Wallet/Presentation/Screen/TopUp.dart';
 import '../../../user_Homepage/Presentation/Screen/NotificationPage.dart';
 import '../widgets/CustomLogoutPopup.dart';
 import 'EditProfile.dart';
@@ -18,11 +22,13 @@ class ProfilePage extends StatelessWidget {
         backgroundColor: Colors.white,
         elevation: 0,
         centerTitle: true,
+        automaticallyImplyLeading: false, // Hides back button
         title: const Text(
           "My Profile",
           style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
         ),
       ),
+
 
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
@@ -125,9 +131,20 @@ class ProfilePage extends StatelessWidget {
               icon: Icons.fingerprint,
               title: "Setup FaceID",
             ),
-            menuItem(
-              icon: Icons.wallet,
-              title: "Wallet",
+            GestureDetector(
+              onTap: (){
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const WalletPage (),
+                  ),
+                );
+
+              },
+              child: menuItem(
+                icon: Icons.wallet,
+                title: "Wallet",
+              ),
             ),
 
             const SizedBox(height: 20),
@@ -158,9 +175,20 @@ class ProfilePage extends StatelessWidget {
                 title: "Notification",
               ),
             ),
-            menuItem(
-              icon: Icons.history,
-              title: "Past Invoices",
+            GestureDetector(
+              onTap: (){
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) =>  InvoiceListPage (),
+                  ),
+                );
+
+              },
+              child: menuItem(
+                icon: Icons.history,
+                title: "Past Invoices",
+              ),
             ),
 
             faqItem(),
@@ -187,19 +215,44 @@ class ProfilePage extends StatelessWidget {
             const SizedBox(height: 20),
 
             /// SWITCH BUTTON
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(vertical: 14),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: Colors.redAccent),
-              ),
-              child: const Center(
-                child: Text(
-                  "Switch",
-                  style: TextStyle(
-                    color: Colors.redAccent,
-                    fontWeight: FontWeight.bold,
+            GestureDetector(
+              onTap: (){
+
+                Navigator.pushReplacement(
+                  context,
+                  PageRouteBuilder(
+                    pageBuilder: (context, animation, secondaryAnimation) => const ServiceProviderHomePage(),
+                    transitionsBuilder: (context, animation, secondaryAnimation, child) {
+                      const begin = Offset(1.0, 0.0); // start from right
+                      const end = Offset.zero;        // end at current position
+                      const curve = Curves.ease;
+
+                      var tween = Tween(begin: begin, end: end).chain(CurveTween(curve: curve));
+
+                      return SlideTransition(
+                        position: animation.drive(tween),
+                        child: child,
+                      );
+                    },
+                  ),
+                );
+
+
+              },
+              child: Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(vertical: 14),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: Colors.redAccent),
+                ),
+                child: const Center(
+                  child: Text(
+                    "Switch",
+                    style: TextStyle(
+                      color: Colors.redAccent,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
               ),

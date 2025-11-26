@@ -15,6 +15,7 @@ class ProviderDetailsPage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+
               //===================== IMAGE + BACK BUTTON =====================
               Stack(
                 children: [
